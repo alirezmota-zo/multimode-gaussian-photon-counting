@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the exact manuscript."
+title: "Sharp statistical obstructions and recovery in multimode Gaussian photon counting"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-25
+repository-code: "https://github.com/alirezmota-zo/multimode-gaussian-photon-counting"
+url: "https://github.com/alirezmota-zo/multimode-gaussian-photon-counting"
+license: CC-BY-4.0
+keywords:
+  - Gaussian quantum information
+  - logarithmic negativity
+  - photon counting
+  - minimax estimation
+  - adaptive measurement
+  - principal minors
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Sharp statistical obstructions and recovery in multimode Gaussian photon counting"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint, 25 December 2026. AI assistance disclosed in the manuscript."
+  url: "https://github.com/alirezmota-zo/multimode-gaussian-photon-counting"

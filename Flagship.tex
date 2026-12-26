@@ -178,7 +178,10 @@ Fix $k\ge1$, $b>1$, $0<m_0\le m_1$ with $bm_0\ge1$. Let $M$ range over real symm
 \]
 The cut separates the two members of each cluster. In the centered local binary model the minimax negativity risk is zero if $m_0\ge1$ or $m_0=m_1$; otherwise it is $\Theta(N^{-1/2})$ if $m_1\le1$, and $\Theta(N^{-1/(2k)})$ if $m_0<1<m_1$. The same rates hold with unknown $b\in[b_0,b_1]$, provided $b_0>1$, $m_1<b_0$ and $b_0m_0\ge1$. The nonconstant upper bounds require only the identity-probe setting.
 \end{theorem}
-The full proof of this theorem is supplied in the frozen companion Appendix A, \emph{A sharp statistical phase transition in structured multimode Gaussian entanglement} (included with this manuscript). Here we explain the proof mechanism and its role in the unrestricted problem.
+Appendix A gives the full proof. The reproducibility notes below list both PDF digests.
+\par\smallskip\noindent{\small\raggedright
+\textbf{Frozen PDF in the ZIP} \nolinkurl{historical/v12/Appendix-A/Structured-Gaussian-Phase-Diagram.pdf}\\
+\textbf{Revised reading copy (repository)} \nolinkurl{Appendix-A/Structured-Gaussian-Phase-Diagram.pdf}\par}
 
 The position and momentum blocks commute and multiply to $bM\otimes I_2$, so the covariance is physical. Partial transpose interchanges $H,K$ in $P$, making the PT covariance $Q\oplus Q$. Hence $\EN(M)=\sum_i\max(0,-\log\lambda_i(M))$. In this paired class PPT does imply separability: the same orthogonal diagonalization of $M$ can be applied within each cut side, reducing the covariance to a product of two-mode Gaussian pairs, to which the one-mode criterion applies. The fixed identity setting gives for any $r$ complete pairs indexed by $S$
 \[
@@ -1085,7 +1088,12 @@ The author contributed to problem selection, critical interrogation of intermedi
 
 \appendix
 \section{Companion proof chapter and reproducibility materials}
-The exact frozen companion manuscript \emph{A sharp statistical phase transition in structured multimode Gaussian entanglement}, 12 pages, is supplied as Appendix A in its own PDF and TeX. Its full proofs, numerical diagnostic, references and exact Lean verification archive establish Theorem \ref{thm:structured} and separated-background, seed and collective-measurement comparison boundaries. The main paper retains this separately typeset chapter rather than reproducing all of its algebra. The companion SHA-256 is \texttt{7a4a6b7afb4370e2bc8c3cf64358cd274}\allowbreak\texttt{0120fac1a5e8c600282a3df62b4b62f}; the integrated review package records hashes, exact proof-note snapshots and verification receipts.
+The 12-page companion \emph{A sharp statistical phase transition in structured multimode Gaussian entanglement} supplies the proof of Theorem \ref{thm:structured}, including the separated-background, seed and collective-measurement comparisons. The frozen PDF and TeX, numerical diagnostic and Lean archive are in {\small\nolinkurl{multimode-gaussian-photon-counting-reproducibility.zip}}.
+\par\smallskip\noindent{\small\raggedright
+\textbf{Frozen PDF in the ZIP} \nolinkurl{historical/v12/Appendix-A/Structured-Gaussian-Phase-Diagram.pdf}\\
+SHA-256 \texttt{7a4a6b7afb4370e2bc8c3cf64358cd2740120fac1a5e8c600282a3df62b4b62f}\\
+\textbf{Revised reading copy (repository)} \nolinkurl{Appendix-A/Structured-Gaussian-Phase-Diagram.pdf}\\
+SHA-256 \texttt{e3f413d3d99ca74af069d167f6554560d40143e23a88768f13438a7be693181e}\par}
 
 \section{An experiment-informed Gaussian probability fixture}
 For a concrete test case rather than a synthetic hard witness, take the published homodyne-reconstructed covariance $V_M$ of Vollmer et al. \cite{Vollmer}, their supplement Eq. (10), in interleaved $x_A,p_A,x_B,p_B,x_C,p_C$ order. Its reported decimal entries give

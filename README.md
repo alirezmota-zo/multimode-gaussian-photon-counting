@@ -18,7 +18,7 @@ This paper is distinct from the [two-mode preprint](https://github.com/alirezmot
 
 The new ideal actual quantum theorem closure includes 1,009 local Lean sources with strict compilation receipts and five final native-kernel replays. In the stated abstract bosonic Fock tensor model, the verified ideal endpoints construct actual centered Gaussian densities, verify binary Born cells, identify the partial-transpose trace norm and give the finite statistical upper/lower bound for each fixed m≥3. The randomized open-loop formal lower assumes a finite revealed state-independent seed; the separately written general probability-space argument is not asserted as fully machine-checked. The verified calibrated intermediate lower concerns the intrinsic spectral finite determinant-law model, not the full calibrated quantum upper/lower trichotomy. The latter and additional written theorems have separately documented scope. No empirical laboratory result, efficient reconstruction runtime or priority guarantee is claimed.
 
-The exact paper received iterative mathematical and editorial AI critique from Google Gemini, including final review of the exact PDF without further required amendments (overall 9.2, rigor 9.7, originality 9.1); this is not independent human peer review or a proof certificate. The local Lean replay is separate from that critique.
+This preprint has not undergone independent human peer review. The verification scope describes the results covered by machine-checked proofs; the local Lean replay is separate from AI critique.
 
 ## Contribution and disclosure
 

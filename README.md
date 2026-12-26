@@ -1,8 +1,10 @@
 # Sharp statistical obstructions and recovery in multimode Gaussian photon counting
 
+**Revision of 26 December 2026.** This edition updates the dedication and contribution record. The [Appendix A reading copy](Appendix-A/Structured-Gaussian-Phase-Diagram.pdf) and [its source](Appendix-A/Structured-Gaussian-Phase-Diagram.tex) support the same paired theorem as the main paper. The original frozen appendix and its proof records remain unchanged in the main verification archive.
+
 Principal minors, signed cycles and entanglement at the vacuum boundary
 
-**Ali Reza Motavalli** · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X) · Unrefereed preprint · 25 December 2026
+**Ali Reza Motavalli** · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X) · Unrefereed preprint · 26 December 2026
 
 [Read the paper (PDF)](Flagship.pdf) · [LaTeX source](Flagship.tex) · [Reproducibility archive](multimode-gaussian-photon-counting-reproducibility.zip) · [Verification scope](VERIFICATION.md)
 
@@ -16,12 +18,18 @@ This paper is distinct from the [two-mode preprint](https://github.com/alirezmot
 
 ## Verification and limits
 
-The new ideal actual quantum theorem closure includes 1,009 local Lean sources with strict compilation receipts and five final native-kernel replays. In the stated abstract bosonic Fock tensor model, the verified ideal endpoints construct actual centered Gaussian densities, verify binary Born cells, identify the partial-transpose trace norm and give the finite statistical upper/lower bound for each fixed m≥3. The randomized open-loop formal lower assumes a finite revealed state-independent seed; the separately written general probability-space argument is not asserted as fully machine-checked. The verified calibrated intermediate lower concerns the intrinsic spectral finite determinant-law model, not the full calibrated quantum upper/lower trichotomy. The latter and additional written theorems have separately documented scope. No empirical laboratory result, efficient reconstruction runtime or priority guarantee is claimed.
+The ideal quantum theorem closure includes 1,009 local Lean sources with strict compilation receipts and five final native-kernel replays. In the stated abstract bosonic Fock tensor model, the verified ideal endpoints construct actual centered Gaussian densities, verify binary Born cells, identify the partial-transpose trace norm and give the finite statistical upper/lower bound for each fixed m≥3. The randomized open-loop formal lower assumes a finite revealed state-independent seed; the separately written general probability-space argument is not asserted as fully machine-checked. The verified calibrated intermediate lower concerns the intrinsic spectral finite determinant-law model, not the full calibrated quantum upper/lower trichotomy. The latter and additional written theorems have separately documented scope. No empirical laboratory result or efficient reconstruction runtime is claimed.
 
 This preprint has not undergone independent human peer review. The verification scope describes the results covered by machine-checked proofs; the local Lean replay is separate from AI critique.
 
 ## Contribution and disclosure
 
-The author selected the research problems, interrogated intermediate arguments and directed solution pathways. OpenAI AI tools assisted mathematical development, formalization, computation and drafting; Gemini contributed mathematical critique and refinement. This is an unrefereed preprint.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+**AI assistance.**  OpenAI tools assisted mathematical development, formalization, computation and drafting; Gemini contributed mathematical critique and refinement. This is an unrefereed preprint.
 
 Original material is licensed CC BY 4.0; external dependencies retain their own licenses. See [LICENSE](LICENSE).
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.

@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\EN}{\mathcal E}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{A sharp statistical phase transition in structured multimode Gaussian entanglement\\[4pt]
+\large Local vacuum counting, signed cycles and optimal estimation}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
+\makeatletter
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{m}{n}{<->rm-lmr10}{}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}
+\input{omslmsy.fd}
+\DeclareFontShape{OMS}{lmsy}{m}{n}{<->lmsy10}{}
+\input{omllmm.fd}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+For a structured family of centered $2k$-mode Gaussian states, one local vacuum-counting setting suffices to estimate logarithmic negativity. The sharp expected absolute-error rate changes at the positive-partial-transpose threshold: zero above threshold, order $N^{-1/2}$ below, and order $N^{-1/(2k)}$ across it for every $k\ge1$. For $k\ge3$, opposite cycle signs produce a strictly physical PPT/NPT pair with order-$t$ negativity gap but order-$t^k$ observation contrast. A uniform weighted likelihood comparison bounds even history-dependent centered local Gaussian overlap effects. The matching upper bound recovers principal minors from complete-pair vacuum events and uses a multiplicity-preserving complex-root estimator. A strictly separated unknown background can be estimated from two events in the same shots, preserving the rates. We provide finite-model machine-checked proofs and distinguish the standard quantum Gaussian interpretation from the formal certificate. This is not unrestricted Gaussian tomography.
+\end{abstract}
+
+\section{Introduction and main result}
+Non-homodyne measurements have long been used to probe Gaussian entanglement \cite{Fiurasek}. More recent results characterize spectral information from total photon numbers \cite{Avagyan,AvagyanBounded} and multimode entanglement through intensity invariants \cite{Sudak,He}. We ask a different question: what statistical cost is unavoidable when one estimates a bipartite entanglement functional from local centered binary effects on a specified structured covariance family?
+
+Exact identifiability does not imply stable inference. Two distinct states can produce laws differing only at high order. Our construction uses the sign of a cycle to delay observation contrast without delaying the change of a partially transposed eigenvalue. The underlying mathematical ideas have precedents: sign cycles govern sample complexity in determinantal point process learning \cite{Urschel}, and polynomial-root matching is classical \cite{Bhatia,Beauzamy}. Inspired by arithmetic tensor geometry and determinant invariants, we construct a physical Gaussian embedding that ties these ideas to sharp finite-shot negativity estimation. The contribution is the embedding, the uniform likelihood comparison even under unbounded local squeezing, and its matching one-setting estimator.
+
+Use the convention in which a vacuum mode has covariance $I_2$. Index the $2k$ modes by $(i,j)$, with $i=1,\dots,k$ and $j=0,1$; the partition separates $j=0$ from $j=1$. Write
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad H=(I_2-X)/2,\qquad K=(I_2+X)/2.
+\]
+For a known $b>1$ and real symmetric $k\times k$ matrix $M$, define in all-position followed by all-momentum order
+\begin{equation}
+ Q=M\otimes H+bI_k\otimes K,\quad
+ P=M\otimes K+bI_k\otimes H,\quad V(M)=Q\oplus P.\label{eq:family}
+\end{equation}
+The class is $\mathcal M=\{M=M^T:m_0 I_k\preceq M\preceq m_1 I_k\}$ for fixed known $0<m_0\le m_1<\infty$ with $bm_0\ge1$. All asymptotic constants may depend on $k,b,m_0,m_1$.
+
+Each copy is measured with a product over all physical modes of centered one-mode binary effects $\{\rho_{D_i},I-\rho_{D_i}\}$, with $D_i$ real symmetric positive definite, $\det D_i\ge1$, and $\rho_{D_i}$ a unit-weight centered Gaussian density operator. Rescaled effects such as attenuated overlap effects are not included. Pure probes correspond to squeezed-vacuum projections; $D_i=I_2$ is ordinary vacuum detection. We call the first binary outcome no-click, including for the mixed overlap effects. Probe settings may be chosen using the entire preceding binary transcript; their squeezing has no fixed upper bound. Copies are independent conditional on the chosen settings and source. Let $R_N$ be the infimum over such policies and estimators of worst-case expected absolute error for the logarithmic negativity (natural-log units). We include finite independent random-seed mixtures.
+
+\begin{theorem}[Sharp rate regimes]\label{thm:main}
+For the family \eqref{eq:family} and measurement model above, for every integer $N\ge1$, with constants independent of $N$,
+\[
+ \begin{cases}
+ R_N=0 & m_0\ge1\ \text{or }m_0=m_1,\\
+ R_N\asymp N^{-1/2} & m_0<m_1\le1,\quad k\ge1,\\
+ R_N\asymp N^{-1/(2k)} & m_0<1<m_1,\quad k\ge1.
+ \end{cases}
+\]
+The first case means exact zero. Both nonconstant upper bounds use the same fixed setting $D_i=I_2$ on all modes. Lower bounds hold even for arbitrary history-dependent centered local Gaussian overlap effects of the prescribed form. The cases $k=1,2$ use separate scalar and quadratic witnesses rather than a cycle.
+\end{theorem}
+Thus in the crossing case uniform expected precision $\eta$ costs order $\eta^{-2k}$ copies as $\eta\downarrow0$, compared to $\eta^{-2}$ below threshold. This concerns a restricted state class and measurement model at fixed dimension; it is not a limit on quantum measurements generally.
+
+\section{Physical covariance and finite observation model}
+The complementary orthogonal projections $H,K$ satisfy $QP=PQ=bM\otimes I_2$. For the positive covariance $Q\oplus P$, its symplectic eigenvalues are the square roots of the eigenvalues of $QP$; the uncertainty condition therefore holds since $bM\succeq I$. Partial transposition on the second member of each pair acts on momentum by $I_k\otimes\diag(1,-1)$, interchanging the projections. The partially transposed covariance is $Q\oplus Q$, with symplectic eigenvalues those of $M$ and $k$ copies of $b$. In the standard Gaussian convention \cite{Weedbrook,Vidal,Werner},
+\begin{equation}
+ \EN(M)=\sum_{i=1}^k g(\lambda_i(M)),\qquad g(x)=\max(0,-\log x).\label{eq:neg}
+\end{equation}
+Zero negativity means PPT, not general multipartite separability. In this paired class, the construction also has a simple preparation interpretation. Diagonalize $M=O\diag(\lambda_i)O^T$. Prepare independent symmetric two-mode squeezed thermal states with common pair thermal variance $\nu_i=\sqrt{b\lambda_i}\ge1$ and signed squeeze parameter $r_i=\tfrac14\log(b/\lambda_i)$, and apply the same passive mode transformation $O$ independently on each side of the partition. A negative $r_i$ when $\lambda_i>b$ corresponds to the opposite squeeze orientation. The resulting pair blocks have $a_i=(b+\lambda_i)/2$ and $c_i=(b-\lambda_i)/2$. When $M\succeq I$, $V(M)\succeq I$, so the Gaussian state is a mixture of product coherent states. Thus PPT coincides with separability on this particular class, not in general. These preparation observations use the standard Gaussian covariance formalism.
+
+For a subset $S$ of physical modes, let $V_S$ select both quadratures per mode and $D_S$ be the corresponding direct sum of local probe covariances. The standard centered Gaussian overlap formula \cite{Banchi,Weedbrook} gives the simultaneous no-click marginal
+\begin{equation}
+ p_M(S;D)=\frac{2^{|S|}}{\sqrt{\det(V_S+D_S)}}.\label{eq:p}
+\end{equation}
+An exact binary cell with no-click set $Z$ has probability
+\begin{equation}
+ \pi_M(Z;D)=\sum_{T\supseteq Z}(-1)^{|T|-|Z|}p_M(T;D).\label{eq:cell}
+\end{equation}
+The empty marginal is one. The related determinant inclusion-exclusion formula is standard in Gaussian threshold boson sampling, including the Torontonian representation \cite{Quesada}. All statistical proofs below take place in this finite model. The quantum overlap formula, physical Gaussian state realization and symplectic identification are external standard physical-model input, not formalized infinite-dimensional Fock-space results.
+
+\section{The one-setting estimator}
+\subsection{Recovering all required principal minors}
+For a subset $S$ of $r$ complete clusters, an identity-probe shot gives
+\begin{equation}
+ p(S)=\frac{4^r}{(b+1)^r\det(M_{S,S}+I_r)}.\label{eq:complete}
+\end{equation}
+To see this, simultaneously diagonalize $H,K$ in every selected pair: each loaded position and momentum block splits into $M_{S,S}+I_r$ and $(b+1)I_r$ in opposite order. Their determinant product is the square of $(b+1)^r\det(M_{S,S}+I_r)$. This includes the empty minor. Rayleigh quotients bound each selected spectrum in $[m_0,m_1]$. Therefore, with
+\[
+ q=((b+1)(m_1+1))^{-k},\quad C_S=4^r/(b+1)^r,\quad W=4^k,
+\]
+we have $0<q\le p(S)\le1$ and $0\le C_S\le W$.
+The empirical fraction $\widehat p_S$ of identity shots with no clicks in those complete pairs is an average of $N$ independent Bernoulli variables. Hence
+\[
+ \mathbb E|\widehat p_S-p(S)|\le\sqrt{p(S)(1-p(S))/N}\le(2\sqrt N)^{-1}.
+\]
+One full binary shot supplies every subset event; their mutual independence is not assumed. Define
+\[
+ \widehat d_S=C_S/\clip_{[q,1]}(\widehat p_S).
+\]
+Clipping contracts the discrepancy, so $0\le\widehat d_S\le W/q$, and
+\begin{equation}
+ |\widehat d_S-\det(M_{S,S}+I_r)|\le (W/q^2)|\widehat p_S-p(S)|.\label{eq:minor}
+\end{equation}
+Write $e_j=\sum_{|S|=j}\det(M_{S,S}+I_j)$ and $\widehat e_j=\sum_{|S|=j}\widehat d_S$, including $e_0=\widehat e_0=1$. Thus $\widehat F(z)=\sum_{j=0}^k(-1)^j\widehat e_jz^{k-j}$ estimates $F(z)=\det(zI_k-(M+I_k))$. The total absolute coefficient discrepancy $\delta$ satisfies the loose explicit bound
+\begin{equation}
+ \mathbb E\delta\le B_0/\sqrt N,\qquad B_0=2^{2k}W/(2q^2).\label{eq:coeff}
+\end{equation}
+Both polynomials have deterministically bounded coefficients, in absolute value at most $B=2^kW/q$.
+
+\subsection{Below and above threshold}
+If $m_1\le1$, then $\EN(M)=-\log\det M$. Estimate the determinant by $\widehat D=(-1)^k\widehat F(1)$, and use
+\[
+ \widehat\EN=-\log\clip_{[m_0^k,m_1^k]}(\widehat D).
+\]
+Its expected error is at most $m_0^{-k}B_0/\sqrt N$ by \eqref{eq:coeff} and the Lipschitz bound for the logarithm. If $m_0\ge1$, the functional is zero. If $m_0=m_1$, the matrix and target are known constants.
+
+\subsection{Crossing threshold: a multiplicity-preserving root estimate}
+The determinant alone does not determine \eqref{eq:neg} across the threshold. We instead estimate the critical eigenvalues without an assumed eigenvalue separation. We include the classical root-matching argument \cite{Bhatia,Beauzamy}.
+\begin{lemma}[Matched complex roots]\label{lem:roots}
+Two monic degree-$k$ polynomials whose coefficients have absolute bound $B$ and total absolute discrepancy $\delta$ have root multisets matched with each distance at most $(4k-3)(L\delta)^{1/k}$, where $R=1+B$, $L=\sum_{j=0}^kR^j$.
+\end{lemma}
+\begin{proof}
+The claim for $\delta=0$ is immediate. Interpolate linearly between the polynomials. Every interpolant root has modulus at most $R$ by the elementary Cauchy bound and satisfies $|F(z)|\le L\delta$. Factoring $F$, at least one true root lies within $r=(L\delta)^{1/k}$. Consider the union of closed radius-$2r$ disks about the true roots. Its finitely many components are separated compact sets, and every interpolant root lies strictly inside, uniformly away from the union boundary.
+
+The root count with multiplicity in each component is locally constant in the interpolation parameter. Otherwise take a convergent sequence of parameters with a different constant count and enumerate each corresponding root tuple by placing the roots of that component first. Uniform boundedness yields a convergent subsequence in the compact product of disks. Continuity of the elementary symmetric functions and uniqueness of polynomial factorization identify the limit tuple with the roots at the limiting parameter. Positive separation of components preserves membership, contradicting the differing count. By connectedness of the parameter interval, counts agree at the endpoints. Match arbitrarily within components. Their disk-intersection graphs have at most $k$ vertices, so every center in a component is within $4r(k-1)$ of every other center. Each interpolant root is within $r$ of a center in its component. The claimed matching follows.
+\end{proof}
+For the roots $z_1,\ldots,z_k$ of $\widehat F$ counted with multiplicity, define
+\begin{equation}
+ \widehat\EN=\sum_{i=1}^k\max\left(0,-\log\clip_{[m_0,m_1]}(\operatorname{Re}z_i-1)\right).\label{eq:est}
+\end{equation}
+Ordering is immaterial. Clipping before logarithms keeps the estimator defined for nonreal empirical roots. Each summand is globally $1/m_0$-Lipschitz as a function on the complex plane, and equals the true summand on $1+\lambda_i(M)$. Lemma \ref{lem:roots}, Jensen and \eqref{eq:coeff} give
+\[
+ \mathbb E|\widehat\EN-\EN(M)|\le
+ \frac{k(4k-3)L^{1/k}}{m_0}(B_0/\sqrt N)^{1/k}.
+\]
+The sample alphabet is finite, ensuring measurability. No polynomial bit-complexity claim is made for exact roots or processing all $2^k$ subset events.
+
+\section{A physical pair with high-order observation gap}
+For $k\ge3$, let $D_p,D_a$ be periodic and antiperiodic difference matrices, respectively: rows $x_{i+1}-x_i$ for $0\le i<k-1$, and final row $x_0-x_{k-1}$ or $-x_0-x_{k-1}$. Put $A_p=D_p^TD_p-2I$, $A_a=D_a^TD_a-2I$. Their diagonal is zero, ordinary cycle-edge entries $-1$, closing-edge entries $-1$ and $+1$, respectively. The periodic Gram matrix has constant-vector zero eigenvalue. For the antiperiodic operator set $x_k=-x_0$ and $E=\sum_{i=0}^{k-1}(x_{i+1}-x_i)^2$. By Cauchy--Schwarz, $(x_j-x_0)^2\le kE$, $4x_0^2\le kE$, hence $\sum_i x_i^2\le3k^2 E$. Thus $D_a^TD_a\succeq I/(3k^2)$.
+
+Choose $\epsilon=1/(6k^2)$, $\mu=1+(2-\epsilon)t$, and
+\begin{equation}
+ M_p=\mu I+tA_p,\qquad M_a=\mu I+tA_a.\label{eq:witness}
+\end{equation}
+For sufficiently small $t>0$ both are in the strict crossing box (adjacency entries bounded by one, operator norm at most $k$), with $bM_p,bM_a\succ I$ since $b(1-\epsilon t)>1$. Since $M_a\succeq(1+\epsilon t)I$ and $M_p$ has eigenvalue $1-\epsilon t$,
+\begin{equation}
+ \EN(M_a)=0,\qquad \EN(M_p)\ge-\log(1-\epsilon t)\ge\epsilon t.\label{eq:gap}
+\end{equation}
+The pair thus crosses PPT without crossing the original physicality boundary.
+
+For example, $k=3$ represents six physical modes. The two adjacency spectra are $(-2,1,1)$ and $(2,-1,-1)$. Writing $x=\mu+1$, the determinants of $M_p+I,M_a+I$ are $(x-2t)(x+t)^2$ and $(x+2t)(x-t)^2$, differing in absolute value by $4t^3$. This illustrates the cubic signal; the uniform lower proof must control all settings, not just the all-vacuum event.
+
+\section{Uniform weighted likelihood bounds}
+An absolute $O(t^k)$ bound on cell differences would not suffice under unbounded squeezing: a baseline cell may become arbitrarily rare. We prove a weighted relative bound.
+
+\subsection{Pair conditioning and product weights}
+At the scalar baseline $M=\mu I$, a pair has local blocks $aI_2$ and cross block $cZ_0$ up to sign, where $a=(\mu+b)/2$, $c=(b-\mu)/2$, $Z_0=\diag(1,-1)$ and $v=a^2-c^2=\mu b$. In our applications $v>1$, $a>1$. For probe $D$ with eigenvalues $x,y>0$, $xy\ge1$, the singleton no-click probability is $q_i=2/\sqrt{\det(aI+D)}\le2/(a+1)=:\theta<1$. The joint probability $J$ uses the Schur complement $W+D'$ of the first loaded local covariance, with
+\[
+ W=aI-c^2Z_0(aI+D)^{-1}Z_0.
+\]
+Its two eigenvalues are $(ax+v)/(a+x)$, $(ay+v)/(a+y)$. Setting $u=xy-1\ge0$, $s=x+y$ gives
+\begin{equation}
+ \det W=\frac{a^2u+av s+a^2+v^2}{u+a s+a^2+1}
+ \ge r:=\min\left(a^2,v,\frac{a^2+v^2}{a^2+1}\right)>1.\label{eq:cond}
+\end{equation}
+The quotient is a weighted average with nonnegative weights. For positive two-by-two matrices $U,V$, the square root of the determinant of their sum is at least $\sqrt{\det U}+\sqrt{\det V}$ (diagonalize $U^{-1/2}VU^{-1/2}$ and use AM--GM). Thus $J/q_i\le\kappa:=2/(\sqrt r+1)<1$, with either mode first. Since $W\preceq aI$, $J\ge q_1q_2$; since $W\succeq s_0I$ with $s_0=a-c^2/a>0$, $J\le C_0 q_1q_2$ with $C_0=a/s_0$. The four pair cell probabilities are $J,q_1-J,q_2-J,1-q_1-q_2+J$. They have the common lower bound $c_0\prod_{i\in Z}q_i$ for their respective no-click sets, where $c_0=\min(1-\kappa,(1-\theta)^2)>0$. Each subset marginal is at most $C_0\prod_{i\in S}q_i$.
+
+For $1\le\mu\le b$ take uniform choices
+\[
+ \begin{aligned}
+ r_b&=\min(((1+b)/2)^2,b,1+(b^2-1)/(b^2+1))>1,\\
+ \theta_b&=2/((1+b)/2+1),\qquad c_b=\min(1-2/(\sqrt{r_b}+1),(1-\theta_b)^2)>0.
+ \end{aligned}
+\]
+Indeed $a\in[(1+b)/2,b]$, $v\ge b$, and $(a^2+v^2)/(a^2+1)=1+(v^2-1)/(a^2+1)$. Also $a/s_0=a^2/(\mu b)\le b$. Grouping quadratures by cluster, the loaded baseline determinant factors (including empty and singleton selections). Consequently its $k$-pair product law satisfies
+\begin{equation}
+ p_0(S)\le b^k\prod_{i\in S}q_i,\qquad
+ \pi_0(Z)\ge c_b^k\prod_{i\in Z}q_i,\label{eq:graded}
+\end{equation}
+where products are over physical modes, each with its own singleton probability. No individual $q_i$ is bounded below uniformly.
+
+\subsection{Signed-cycle cancellation in actual covariance determinants}
+Fix arbitrary local probes and a selected physical subset, including subsets retaining only one member of some pairs. Its loaded covariance for \eqref{eq:witness} is $B+tC_p$ or $B+tC_a$, where $B$ is the baseline loaded covariance. Since $1\le\mu\le b$, $B\succeq I$; it is block diagonal by selected clusters. Perturbation blocks are zero within a cluster, supported only on cycle edges, bounded entrywise by one, and differ precisely by the closing-edge sign. This relation holds in physical quadrature coordinates for arbitrary local probe mixing of position and momentum. Normalize by left multiplication with $B^{-1}$, supported within clusters and with norm at most one. The normalized matrices share the cycle sign relation and their entries are bounded by their dimension $n\le4k$. The determinant ratio is $\det(I+tB^{-1}C_\bullet)$.
+
+Each degree-$j$ coefficient is a sum of principal $j$-minors. In a permutation term, the directed edges form a union of closed walks on cluster indices. Wrap-edge sign change requires an odd number of wrap traversals. Parity conservation at each vertex of the undirected cycle forces all edge traversal counts to have the same parity. This also holds with repeated cluster labels. Every cycle edge must therefore occur in a sign-changing term, so $j\ge k$. The linear coefficient of either determinant vanishes by its zero within-cluster entries. This gives exact coefficient cancellation up to order $k-1$.
+
+Define finite constants (with $0^0=1$)
+\[
+ H_n=\sum_{j=0}^{n}({n\choose j}j!n^j+1),\quad
+ G_n=\sum_{j=0}^{n}2{n\choose j}j!n^j,\quad
+ H_*=\sum_{n=0}^{4k}H_n,\quad G_*=\sum_{n=0}^{4k}G_n.
+\]
+The coefficient bounds follow by counting the principal minors and their permutation terms. For $0<t\le1$ the ratios differ from 1 by at most $H_*t^2$ and from each other by at most $G_*t^k$. If $H_*t^2\le1/2$, inverse square root is Lipschitz with constant less than 4 on $[1/2,3/2]$. Thus \eqref{eq:p} gives
+\begin{equation}
+ |p_a(S)-p_0(S)|\le4H_*p_0(S)t^2,\qquad
+ |p_p(S)-p_a(S)|\le4G_*p_0(S)t^k.\label{eq:contrast}
+\end{equation}
+This controls every selected physical subset, uniformly in unbounded local squeezing.
+
+\subsection{Adaptive comparison and the crossing lower bound}
+Let $U=2^{2k}$, $F=c_b^k$, $B_2=4H_* b^k$, $B_k=4G_*b^k$. Any superset of a no-click set $Z$ has product of singleton weights at most $\prod_{i\in Z}q_i$. Inclusion-exclusion, \eqref{eq:graded} and \eqref{eq:contrast} show
+\[
+ |\pi_a(Z)-\pi_0(Z)|\le UB_2t^2\prod_{i\in Z}q_i,\quad
+ |\pi_p(Z)-\pi_a(Z)|\le UB_kt^k\prod_{i\in Z}q_i.
+\]
+Choose $t$ with $U(B_2+B_k)t^2\le F/2$ so both laws are positive and $\pi_a(Z)\ge(F/2)\prod_{i\in Z}q_i$. Normalization follows from \eqref{eq:cell} and the empty marginal. Conditional chi-square divergence is bounded by
+\begin{equation}
+ \sum_Z\frac{(\pi_p(Z)-\pi_a(Z))^2}{\pi_a(Z)}\le J_*t^{2k},
+ \qquad J_*=U(UB_k)^2/(F/2).\label{eq:chi}
+\end{equation}
+The rare-event factors cancel, rather than requiring a fixed positive lower bound on every cell. All constants are policy-independent.
+
+If two round-conditional laws have chi-square divergence at most $d_*$, their affinity $\sum_i\sqrt{p_iq_i}$ is at least $1-d_*/2$, since $\sum_i(\sqrt{p_i}-\sqrt{q_i})^2\le d_*$. Conditional summation gives transcript affinity at least $(1-d_*/2)^N\ge1-Nd_*/2$ for $0\le d_*\le2$. By Cauchy--Schwarz, transcript total variation is at most $\sqrt{Nd_*}$. For $Nd_*\le1/4$ this is at most $1/2$. At each transcript $h$, the triangle inequality gives the sum of two absolute-error risks at least $|\theta_p-\theta_a|\sum_h\min(P(h),Q(h))\ge|\theta_p-\theta_a|/2$. The larger risk is at least $|\theta_p-\theta_a|/4$.
+
+Take $t=\tau N^{-1/(2k)}$ with $\tau>0$ small enough for physicality, compact membership, $\mu\le b$, all determinant bounds, and $J_*\tau^{2k}\le1/4$. Such $\tau$ exists because the box strictly straddles one, $b>1$, and all smallness targets are positive. Equation \eqref{eq:gap} gives the worst-case lower bound $\epsilon\tau N^{-1/(2k)}/4$. The same pair works for every policy and independent seed. For each seed the sum of the two conditional risks is at least half the target gap, so averaging retains the same sum bound and the same gap-over-four lower bound for the maximum. There is no additional loss in the constant from randomization. Integration proves the same statement for arbitrary measurable independent seed randomization; the finite seed version is machine checked.
+
+\section{Below-threshold lower bound}
+Let $m_0<m_1\le1$ and choose $d\in(m_0,m_1)$, so $bd>1$. Use $M=dI$ and $M'=(d+t)I$ with $0<t\le m_1-d$. Their negativity difference is $k\log((d+t)/d)\ge kt/m_1$. They are strictly physical. The pair baseline now has $a=(d+b)/2$, $c=(b-d)/2$, $v=bd>1$, and \eqref{eq:cond} supplies fixed positive $r,c_0,C_0$. The analogue of \eqref{eq:graded} uses $C_0^k,c_0^k$.
+
+For arbitrary local probes and physical subsets the scalar baseline loaded covariance is bounded below by $dI$. The unit perturbation entries from $M'-M=tI$ have absolute bound one. The principal-minor coefficient argument applies with normalized entries bounded by $n/d$, but now the linear coefficient need not vanish. Let
+\[
+ H_d=\sum_{n=0}^{4k}\sum_{j=0}^n({n\choose j}j!(n/d)^j+1).
+\]
+For $t\le1$, $H_dt\le1/2$, the ratio differs from 1 by at most $H_dt$, yielding $|p'(S)-p(S)|\le4H_dp(S)t$. Inclusion-exclusion gives cell discrepancy at most $U(4H_d C_0^k)t\prod_{i\in Z}q_i$. For $t$ sufficiently small this is at most half the baseline floor, and the uniform chi-square divergence is at most $J_dt^2$ for a finite constant $J_d$. Choose $\tau>0$ independent of $N$ to meet all these conditions and $J_d\tau^2\le1/4$, which is possible since all targets are positive. Take $t=\tau/\sqrt N$. The same affinity and two-risk argument yields $k\tau/(4m_1\sqrt N)$.
+
+\subsection{The one- and two-cluster crossing cases}
+For $k=1$, choose a strictly mixed scalar subinterval below the threshold inside the crossing box: $d=(m_0+1)/2<1$, $bd>1$. The preceding lower bound on $[d,1]$ gives the root-$N$ crossing lower rate, and the degree-one root estimator gives the matching upper.
+
+For $k=2$, use four physical modes and the two matrices
+\[
+ M_0=(1+t)I_2,\qquad M_1=\begin{pmatrix}1+t&2t\\2t&1+t\end{pmatrix}.
+\]
+For small positive $t$, both are in the strict crossing box and strictly physical. The first spectrum is above one; the second contains eigenvalues $1-t,1+3t$, so the negativity gap is at least $-\log(1-t)\ge t$. The perturbation off the scalar baseline has zero diagonal. In any locally loaded selected physical subset, the normalized perturbation has trace zero by cluster block structure. Its determinant polynomial therefore differs from 1 by at most $H t^2$ with the same finite coefficient argument (entry bound two rather than one); no comparison of cycle signs is required. The inverse-square-root marginal difference is at most $4H p_0(S)t^2$, and the scalar baseline has $\mu=1+t\in[1,b]$. The same weighted cell estimates and affinity proof now give uniform conditional chi-square at most $Jt^4$. Take $t=\tau N^{-1/4}$, obtaining actual lower risk at least $\tau/(4N^{1/4})$. These scale constants are attainable exactly as before since the spectral box strictly crosses one. The upper root estimator has degree two and achieves $N^{-1/4}$, completing Theorem \ref{thm:main}.
+
+\section{Unknown but separated background}
+\begin{theorem}[Separated unknown background]
+The three rate regimes of Theorem \ref{thm:main} hold for every integer $N\ge1$ when $b$ is unknown in a known interval $b_0\le b\le b_1$, provided $b_0>1$, $m_1<b_0$ and $b_0m_0\ge1$. The upper estimator uses only the known endpoints and the identity-probe shots. Constants are uniform over this interval.
+\end{theorem}
+Restricting to a fixed background supplies the lower bounds; the issue is simultaneous calibration from the same shots.
+Select any cluster $i$. Let $p_s$ be the one-mode vacuum probability on its first mode, and $p_c$ on both modes. The local covariance block is $(M_{ii}+b)I_2/2$, and equation \eqref{eq:complete} gives the pair marginal. With $x=M_{ii}+1$, $y=b+1$,
+\[
+ S:=4/p_s=x+y,\qquad P:=4/p_c=xy.
+\]
+The separation $y-x\ge g:=b_0-m_1>0$ identifies $y$ as the larger root, without knowing $b$.
+Use the known probability floor $q=((b_1+1)(m_1+1))^{-k}$ for all complete-subset events and the single-mode event (which contains the complete-pair event). Calculate
+\[
+ \widehat S=4/\clip_{[q,1]}(\widehat p_s),\qquad \widehat P=4/\clip_{[q,1]}(\widehat p_c),
+\]
+\[
+ \widehat y=\clip_{[b_0+1,b_1+1]}\left(\frac{\widehat S+\sqrt{\max(g^2,\widehat S^2-4\widehat P)}}2\right).
+\]
+Both $S,\widehat S\in[0,T]$ with $T=4/q$. Clipping the discriminant to $[g^2,\infty)$ contracts its error because the true discriminant is $(y-x)^2\ge g^2$. Its error is at most $2T|\widehat S-S|+4|\widehat P-P|$. By difference of squares the square-root error is at most that divided by $2 g$. Thus
+\[
+ |\widehat y-y|\le (1/2+T/(2 g))|\widehat S-S|+|\widehat P-P|/g.
+\]
+The reciprocal clipping bound yields $|\widehat y-y|\le C_y(|\widehat p_s-p_s|+|\widehat p_c-p_c|)$ where $C_y=(1/2+T/(2 g)+1/g)4/q^2$, so its expected error is at most $C_y/\sqrt N$.
+For each complete-subset event of size $r$, replace the minor numerator by $4^r/\widehat y^r$. Since $y,\widehat y\ge1$, telescoping powers of their reciprocals gives $|\widehat y^{-r}-y^{-r}|\le r|\widehat y-y|$. Consequently
+\[
+ |\widehat d_S-d_S|\le (4^r r/q)|\widehat y-y|+(4^r/q^2)|\widehat p_S-p(S)|.
+\]
+The estimated minor remains bounded by $4^k/q$. Every empirical mean uses the same shots, but no independence between coordinates is needed by the absolute-error estimates. Summing the characteristic coefficient errors again gives order $N^{-1/2}$ uniformly over the nuisance interval. The clipped log-determinant estimator below threshold and clipped complex-root estimator across threshold preserve their respective rates. The estimator uses only the known endpoints and observed counts, not the true background. A singleton spectral box or above-threshold box still has a known target. Overlapping background and critical spectrum are not treated here.
+
+\paragraph{A sharper constant observation.}
+For fixed known $b$, clipping each complete-subset probability at its own floor $q_r=4^r/[(b+1)^r(m_1+1)^r]$ bounds the estimated minor by $(m_1+1)^r$. Its elementary coefficient of order $j$ is bounded by ${k\choose j}(m_1+1)^j$. The binomial expansion of the monic root equation then bounds all interpolant roots by $(m_1+1)/(2^{1/k}-1)$: for a larger root modulus the normalized sum of the nonleading terms is bounded by $(1+(m_1+1)/|z|)^k-1<1$, a contradiction. This optional sharper radius is a written observation, separate from the already checked generic Cauchy radius. No dimension-independent conditioning is claimed.
+
+\section{Interpretation and limitations}
+The smooth spectral regime collapses the functional to a log determinant. Crossing the threshold exposes an order-one change in a spectral kink coupled to the order-$k$ ambiguity of principal minors. The proof shows the resulting root-multiplicity upper modulus is sharp for this particular Gaussian family. It does not assert universal restrictions on multimode entanglement estimation.
+
+The paired structure and bipartition are fixed. The background is known or constrained to the strictly separated known interval just described. An unknown background overlapping the critical spectrum, model misspecification, displacements, loss or dark counts are outside the result. The crossing lower bound does not cover homodyne, joint interferometric, or collective quantum detection. The below-threshold lower admits the separate quantum comparison in the next paragraph. Although only a single setting is used, processing up to $2^k$ events and large constants may limit practicality. The result is theoretical, not experimentally validated.
+
+\paragraph{Comparison with arbitrary quantum measurements below threshold (written argument).}
+The below-threshold $N^{-1/2}$ lower is also valid under arbitrary quantum measurements, including collective detection, on the strictly mixed scalar subfamily $M=dI_k$ and $M'=(d+t)I_k$ used above. Put $\nu=\sqrt{bd}>1$, $r=\tfrac14\log(b/d)$ and $\beta=\log((\nu+1)/(\nu-1))$, and use primes for the parameters at $d+t$. Each pair has density $\rho_d=S_2(r)(\tau_\beta\otimes\tau_\beta)S_2(r)^\dagger$, where $\tau_\beta=(1-e^{-\beta})e^{-\beta n}$ and $n$ is the number operator. Subtracting the two Gibbs logarithms gives
+\[
+ D(\rho_{d+t}\|\rho_d)=2\log\frac{1-e^{-\beta'}}{1-e^{-\beta}}
+ -\beta'(\nu'-1)+\beta[\nu'\cosh(2(r'-r))-1].
+\]
+Indeed the thermal pair has total number expectation $\nu'-1$, while relative squeezing $r'-r$ changes it to $\nu'\cosh(2(r'-r))-1$. Both relative entropy traces are finite. The displayed expression splits into thermal-pair relative entropy and the extra term $\beta\nu'[\cosh(2(r'-r))-1]$. On a compact strictly mixed interior interval of $d$, the first term is smooth, nonnegative, and has value and derivative zero at $t=0$; its second derivative is bounded. The second is $O(t^2)$ by smoothness of $r$. Both yield a uniform $Ct^2$ upper for small $t$ (fixed $d,b,k$). Relative entropy is additive for the $kN$ independent pairs; monotonicity under measurement \cite{Lindblad,Jencova} and classical Pinsker applied to every binary event of the measurement bound the total variation of any collective measurement law by $\sqrt{NC' t^2/2}$. Take $t=\tau/\sqrt N$ to make this at most $1/2$. The same two-point risk inequality and negativity gap $kt/m_1$ establish the parametric lower. Arbitrary quantum measurement therefore cannot improve the below-threshold exponent on this family. This uses standard infinite-dimensional quantum relative entropy and Gaussian-state identities as external input; it is not a Lean-checked quantum-operator argument, and establishes no unrestricted crossing lower.
+
+Total photon-count spectral identification \cite{Avagyan,AvagyanBounded} uses number-resolving detection and identifies ordinary covariance spectra. Intensity-correlation schemes \cite{Sudak,He} provide experimentally meaningful non-homodyne modalities. Recent PNR-based learning from boson sampling experiments \cite{BanchiAndersen} uses determinant characteristic functions and a maximum mean discrepancy criterion. Broader Gaussian tomography \cite{Chen,Mele} exploits richer measurements and has a different loss function. The cold/warm tomography crossover \cite{ColdWarm} concerns dimension-dependent copy complexity and thermal fluctuations, not the fixed-dimension negativity rate at a PPT threshold. None of those results is this paired-class adaptive binary minimax theorem. DPP cycle sparsity \cite{Urschel} is a close mathematical precedent: Proposition 1 relates the maximal minor order needed for recovery up to sign switching to cycle sparsity, and their cycle-sign lower bound already exhibits a sample factor exponential in cycle length, of order $(C\alpha)^{-2\ell}$ for minimum nonzero edge magnitude $\alpha$. DPP inclusion marginals are determinants, not inverse square roots of locally loaded covariance determinants; the present result controls the latter likelihood uniformly and turns the cycle sign into a PPT/NPT functional gap. Earlier exact local-photon identifiability \cite{MotavalliPhoton} and two-mode quantitative work \cite{MotavalliTwo} motivate this problem.
+
+\section{Finite-likelihood diagnostic}
+To check the exact determinant laws independently, we evaluated all binary cells for the two physical witnesses at $k=3,4$, $b=2$, for four decreasing $t$ values and three choices of fixed probes: vacuum, alternating strongly squeezed pure covariances, and mixed covariances. Each nonvacuum local probe takes the form
+\[
+ D_i=\begin{pmatrix}x_i&y_i\\y_i&(y_i^2+d)/x_i\end{pmatrix},
+ \qquad x_i=2^{(-1)^{i+1}(6+(i\bmod4))},\quad
+ y_i=((i\bmod3)-1)/3,
+\]
+with zero-based mode indices $i$, and $d=1$ (pure) or $d=2$ (mixed). The complete binary laws were recomputed using 80-digit decimal Gaussian elimination and Boolean-lattice inclusion-exclusion, independent of the Lean code. All 24 configurations had positive cells and normalized to within $10^{-65}$. For example, the following values at $t=1/400$ illustrate the finite scaled contrast:
+\begin{center}
+\begin{tabular}{llll}
+$k$ & probe & $\max_S|\Delta p(S)|/t^k$ & $\chi^2/t^{2k}$\\\hline
+3 & vacuum & $1.45967\cdot10^{-1}$ & $3.60809$\\
+3 & squeezed & $2.65625\cdot10^{-4}$ & $4.42395\cdot10^{-5}$\\
+3 & mixed & $1.05359\cdot10^{-4}$ & $2.16183\cdot10^{-5}$\\
+4 & vacuum & $4.84117\cdot10^{-2}$ & $2.19549$\\
+4 & squeezed & $8.49914\cdot10^{-6}$ & $4.83442\cdot10^{-7}$\\
+4 & mixed & $2.51466\cdot10^{-6}$ & $1.81998\cdot10^{-7}$
+\end{tabular}
+\end{center}
+No empirical clipping was used in this deterministic likelihood diagnostic; the table reports the raw no-click marginals and binary cell laws. The estimator clips empirical probabilities separately. The small cells in the squeezed/mixed examples emphasize why absolute marginal errors alone would not suffice. These are synthetic numerical diagnostics, not experimental data, certified bounds, or evidence replacing the minimax proof. The independent Python script and full outputs accompany the certificate.
+
+\section{Formal verification}
+The accompanying Lean 4.34.1 and Mathlib development uses finite real matrices, complex and real polynomials, finite probability laws and finite risk sums. Exact declarations include:
+\begin{itemize}
+\item \texttt{physical\_crossing\_rate} (StructuredPhysicalRate): actual finite adaptive determinant likelihood, explicit signed-cycle targets and $\epsilon t/4$ lower.
+\item \texttt{physical\_crossing\_upper} (StructuredPhysicalUpperRate): actual identity-shot risk with complex-root estimator, PSD box and Born nonnegativity premise.
+\item \texttt{physical\_below\_rate} (StructuredPhysicalBelowRate): actual scalar pair likelihood and explicit $k\tau/(4R\sqrt N)$ lower, with $R=m_1$ in this application.
+\item \texttt{physical\_below\_upper} (StructuredPhysicalUpperRate): actual identity-shot determinant estimator.
+\item \texttt{twoCluster\_physical\_rate}, \texttt{twoCluster\_constants}: k=2 crossing physical finite-shot lower and nonvacuous constants; \texttt{crossing\_subbox\_exists} reduces k=1 to the scalar below-threshold family.
+\item \texttt{physical\_above\_zero} (StructuredPhaseZero): zero above-threshold risk.
+\item \texttt{monic\_polynomial\_root\_matching} (StructuredMonicRootMatching): multiplicity-preserving root matching.
+\item \texttt{crossing\_constants}, \texttt{below\_constants}: nonvacuous uniform constants independent of $N$.
+\item \texttt{finite\_seed\_pair\_risk}, \texttt{finite\_seed\_sum\_risk}: finite independent seed mixture and direct averaging of the two-risk sum.
+\item StructuredBackgroundPhysicalRisk gives actual separated-background coefficient and upper risks:
+\par {\small \texttt{physical\_unknown\_background\_coeff}}
+\par {\small \texttt{physical\_unknown\_background\_crossing\_upper}}
+\par {\small \texttt{physical\_unknown\_background\_below\_upper}}
+\end{itemize}
+All named statements were strictly compiled with warnings treated as errors and replayed using the native Lean kernel checker. The original project direct inventory contains 109 Structured modules with 224 printed declaration axiom reports. Independently, the minimized dependency closure was clean source-rebuilt in 127 modules (109 base, 18 extension) and 105 selected native targets replayed (87 base, 18 extension), all successfully. The archive also retains one verified historical source outside this closure. These are distinct direct and independent replay counts, not additive. Axiom reports use only the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no \texttt{sorryAx} is admitted.
+
+This verifies the finite determinant-model results, including physical principal quadrature indexing, sign cancellation, normalization and cell bounds for the lower witnesses, adaptive likelihood assembly, root matching, empirical estimator risk, and nonvacuity of scale constants. For arbitrary upper-bound covariances, positivity of the Born click law is an explicit premise. The quantum Gaussian-overlap formula, physical Gaussian state existence, and Williamson/log-negativity interpretation are mathematical model input, not mechanized infinite-dimensional Fock-space assertions. The optional arbitrary quantum measurement comparison, sharper binomial root radius and general measurable seed integration are written and not mechanized; the finite seed lemma is checked. The certificate does not verify authorship or experimental applicability.
+
+\paragraph{Contribution and disclosure.}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The research direction was motivated by the author's interest in arithmetic tensor geometry and Gaussian entanglement. 
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with this editorial revision. OpenAI tools contributed substantially to theorem development, proofs, Lean verification and drafting. Gemini provided adversarial mathematical suggestions and review. This unrefereed companion is a reading copy of the proof chapter supplied as Appendix A of the multimode photon-counting paper. It makes no separate claim for the paired theorem. The original proof chapter remains in the archived verification materials.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{Jencova} A. Jen\v{c}ov\'a. Recoverability of quantum channels via hypothesis testing. \emph{Lett. Math. Phys.} 114, 31 (2024). \href{https://doi.org/10.1007/s11005-024-01775-2}{doi:10.1007/s11005-024-01775-2}.
+\bibitem{Lindblad} G. Lindblad. Completely positive maps and entropy inequalities. \emph{Commun. Math. Phys.} 40, 147--151 (1975). \href{https://doi.org/10.1007/BF01609396}{doi:10.1007/BF01609396}.
+\bibitem{Fiurasek} J. Fiur\'a\v{s}ek and N. J. Cerf. How to measure squeezing and entanglement of Gaussian states without homodyning. \emph{Phys. Rev. Lett.} 93, 063601 (2004). \href{https://doi.org/10.1103/PhysRevLett.93.063601}{doi:10.1103/PhysRevLett.93.063601}.
+\bibitem{Quesada} N. Quesada, J. M. Arrazola and N. Killoran. Gaussian boson sampling using threshold detectors. \emph{Phys. Rev. A} 98, 062322 (2018). \href{https://doi.org/10.1103/PhysRevA.98.062322}{doi:10.1103/PhysRevA.98.062322}.
+\bibitem{Avagyan} A. Avagyan, E. Knill and S. Glancy. Multi-mode Gaussian state analysis with total photon counting. \emph{J. Phys. B} (2023). \href{https://doi.org/10.1088/1361-6455/ace175}{doi:10.1088/1361-6455/ace175}.
+\bibitem{AvagyanBounded} A. Avagyan, E. Knill and S. Glancy. Multimode Gaussian state analysis with one bounded photon counter. \emph{Phys. Rev. A} 111, 033713 (2025). \href{https://doi.org/10.1103/PhysRevA.111.033713}{doi:10.1103/PhysRevA.111.033713}.
+\bibitem{Sudak} N. Sudak et al. Efficient characterization of $N$-beam Gaussian fields through photon-number measurements: quantum universal invariants. \href{https://arxiv.org/abs/2506.05084}{arXiv:2506.05084} (2025).
+\bibitem{He} Z.-S. He et al. Experimental detection of entanglement in multimode Gaussian states from high-order intensity correlation moments. \href{https://arxiv.org/abs/2604.27567}{arXiv:2604.27567} (2026).
+\bibitem{Weedbrook} C. Weedbrook et al. Gaussian quantum information. \emph{Rev. Mod. Phys.} 84, 621--669 (2012). \href{https://doi.org/10.1103/RevModPhys.84.621}{doi:10.1103/RevModPhys.84.621}.
+\bibitem{Vidal} G. Vidal and R. F. Werner. Computable measure of entanglement. \emph{Phys. Rev. A} 65, 032314 (2002).
+\bibitem{Werner} R. F. Werner and M. M. Wolf. Bound entangled Gaussian states. \emph{Phys. Rev. Lett.} 86, 3658--3661 (2001).
+\bibitem{Banchi} L. Banchi, S. L. Braunstein and S. Pirandola. Quantum fidelity for arbitrary Gaussian states. \emph{Phys. Rev. Lett.} 115, 260501 (2015).
+\bibitem{Bhatia} R. Bhatia, L. Elsner and G. Krause. Bounds for the variation of the roots of a polynomial and the eigenvalues of a matrix. \emph{Linear Algebra Appl.} 142, 195--209 (1990). \href{https://doi.org/10.1016/0024-3795(90)90267-G}{doi:10.1016/0024-3795(90)90267-G}.
+\bibitem{Beauzamy} B. Beauzamy. How the roots of a polynomial vary with its coefficients: a local quantitative result. \emph{Canad. Math. Bull.} 42, 3--12 (1999).
+\bibitem{Urschel} J. Urschel, V.-E. Brunel, A. Moitra and P. Rigollet. Learning determinantal point processes with moments and cycles. \emph{Proc. ICML}, PMLR 70, 3511--3520 (2017). \href{https://proceedings.mlr.press/v70/urschel17a.html}{PMLR 70/urschel17a}.
+\bibitem{Chen} S. Chen et al. Optimal tomography of bosonic and fermionic Gaussian states. \href{https://arxiv.org/abs/2607.11847v2}{arXiv:2607.11847v2} (2026).
+\bibitem{BanchiAndersen} L. Banchi and U. L. Andersen. Learning Gaussian boson sampling experiments from their samples. \href{https://arxiv.org/abs/2612.27128}{arXiv:2612.27128} (2026).
+\bibitem{ColdWarm} S. Chen, A. A. Mele, F. A. Mele and J. Preskill. When are bosonic Gaussian states classical to learn? \href{https://arxiv.org/abs/2609.26705v2}{arXiv:2609.26705v2} (2026).
+\bibitem{Mele} F. A. Mele et al. Learning quantum states of continuous-variable systems. \emph{Nature Physics} (2025). \href{https://doi.org/10.1038/s41567-025-03086-2}{doi:10.1038/s41567-025-03086-2}.
+\bibitem{MotavalliPhoton} A. R. Motavalli. What local photon counts reveal about Gaussian entanglement. Unrefereed preprint (2026). \href{https://github.com/alirezmota-zo/local-photon-counting}{GitHub}.
+\bibitem{MotavalliTwo} A. R. Motavalli. What local photon counting reveals about two-mode Gaussian entanglement. Unrefereed preprint v1.0.0 (2026). \href{https://github.com/alirezmota-zo/two-mode-gaussian-photon-counting/releases/tag/v1.0.0}{GitHub release}.
+\end{thebibliography}
+\endgroup
+\end{document}
